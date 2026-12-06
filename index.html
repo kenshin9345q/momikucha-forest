@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>もみくちゃの森</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="もみくちゃの森">
+      <canvas id="game" aria-label="自然に運ばれていくゲーム画面"></canvas>
+
+      <section class="hud" aria-live="polite">
+        <div>
+          <p class="tiny">いまいるところ</p>
+          <h1 id="areaName">川のうで</h1>
+        </div>
+        <div class="score-wrap">
+          <span>もみくちゃ度</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div class="gauge-wrap" aria-label="深呼吸ゲージ">
+          <span>深呼吸</span>
+          <div class="gauge"><i id="stiffnessBar"></i></div>
+        </div>
+        <button class="sound-button" id="soundButton" type="button" aria-label="環境音のオンオフ">音</button>
+      </section>
+
+      <section class="start-panel" id="startPanel">
+        <p class="kicker">自然にもみくちゃにされる小さな旅</p>
+        <h2>もみくちゃの森</h2>
+        <p>いろんな方向からやってくる葉っぱや光に、できるだけたくさんもみくちゃにされます。</p>
+        <button id="startButton" type="button">はじめる</button>
+      </section>
+
+      <section class="event-toast" id="eventToast" aria-live="assertive"></section>
+
+      <section class="controls" aria-label="操作">
+        <div class="direction-pad" id="directionPad" aria-label="方向キー">
+          <button class="direction-button direction-up" type="button" data-x="0" data-y="-1" aria-label="上へ">↑</button>
+          <button class="direction-button direction-left" type="button" data-x="-1" data-y="0" aria-label="左へ">←</button>
+          <button class="direction-button direction-right" type="button" data-x="1" data-y="0" aria-label="右へ">→</button>
+          <button class="direction-button direction-down" type="button" data-x="0" data-y="1" aria-label="下へ">↓</button>
+        </div>
+        <button class="brace-button" id="braceButton" type="button" aria-label="深呼吸する">
+          <span>深呼吸</span>
+        </button>
+      </section>
+
+      <dialog id="diaryDialog">
+        <article class="diary-card">
+          <p class="kicker">今日のもみくちゃ日記</p>
+          <h2 id="diaryTitle">風が連れていった日</h2>
+          <ul id="diaryList"></ul>
+          <p id="diaryClosing"></p>
+          <button id="againButton" type="button">もう一度、運ばれる</button>
+        </article>
+      </dialog>
+    </main>
+    <script src="game.js?v=happy-mosh-22"></script>
+  </body>
+</html>
